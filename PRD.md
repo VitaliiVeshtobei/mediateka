@@ -36,6 +36,7 @@ The user confirmed every rule below on 2026-12-19.
 ### List
 
 - The only filter is by status. Items are always listed newest first.
+- A filter by type and a sort by rating are planned in `ROADMAP.md`. Their rules are not decided yet.
 - Page size defaults to 20 and can be at most 100. Pages start at 1.
 - A page past the last one returns an empty list.
 
@@ -61,9 +62,10 @@ The user confirmed every rule below on 2026-12-19.
 
 These features are not planned:
 
-- Filter by type, search by title, and other sort orders in the list.
+- Search by title in the list.
+- Sort orders other than newest first and by rating.
 - Account deletion, password change and email verification.
 
 ## Open questions
 
-1. What are the next plans for the product?
+None. The next plans are in `ROADMAP.md`.
