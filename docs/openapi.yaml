@@ -174,8 +174,11 @@ paths:
       tags: [media]
       summary: List the user's items
       description: |
-        Items are always listed newest first. The only filter is by status.
-        A page past the last one returns an empty list.
+        Items are listed newest first unless `sort=rating` is sent. The only
+        filter is by status. The sort and the filter apply to the user's whole
+        list before it is split into pages. A page past the last one returns
+        an empty list. The response does not say which sort was applied.
+        Unknown query parameters are ignored.
       security:
         - sessionCookie: []
       parameters:
@@ -199,6 +202,27 @@ paths:
             minimum: 1
             maximum: 100
             default: 20
+        - name: sort
+          in: query
+          description: |
+            `rating` sorts the list by rating. Items without a rating come
+            after all rated items, in both directions. Items with the same
+            rating, and items without a rating, are listed newest first.
+            Without `sort`, items are listed newest first. Send it at most
+            once.
+          schema:
+            type: string
+            enum: [rating]
+        - name: order
+          in: query
+          description: |
+            The direction of the sort by rating: `desc`, highest first (5 to
+            1), or `asc`, lowest first (1 to 5). Without `order`, the sort is
+            highest first. Allowed only with `sort=rating`. Send it at most
+            once.
+          schema:
+            type: string
+            enum: [asc, desc]
       responses:
         "200":
           description: One page of items.
