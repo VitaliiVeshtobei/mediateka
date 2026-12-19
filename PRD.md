@@ -7,7 +7,7 @@ mediateka is a REST API for a person who wants to keep a personal list of books,
 ## Features
 
 - Accounts: register, log in, log out, and get the current user.
-- Media list: create, read, update and delete items. List items with pagination and a filter by status.
+- Media list: create, read, update and delete items. List items with pagination and filters by status and by type.
 - Privacy: each user sees and changes only their own items.
 
 ## Business rules
@@ -35,7 +35,7 @@ The user confirmed every rule below on 2026-12-19.
 
 ### List
 
-- The only filter is by status. A filter by type is planned in `ROADMAP.md`. Its rules are not decided yet.
+- The list can be filtered by status and by type. The rules for the type filter are in `specs/filter-by-type.md`.
 - Items are listed newest first unless the client asks for a sort by rating.
 - The list can be sorted by rating, highest first or lowest first. The rules are in `specs/sort-by-rating.md`.
 - Page size defaults to 20 and can be at most 100. Pages start at 1.

@@ -174,9 +174,9 @@ paths:
       tags: [media]
       summary: List the user's items
       description: |
-        Items are listed newest first unless `sort=rating` is sent. The only
-        filter is by status. The sort and the filter apply to the user's whole
-        list before it is split into pages. A page past the last one returns
+        Items are listed newest first unless `sort=rating` is sent. The list
+        can be filtered by status and by type. The sort and the filters apply
+        to the user's whole list before it is split into pages. A page past the last one returns
         an empty list. The response does not say which sort was applied.
         Unknown query parameters are ignored.
       security:
@@ -187,6 +187,13 @@ paths:
           description: Only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: type
+          in: query
+          description: |
+            Only items of this type. Without `type`, the list holds items of
+            all types. Send it at most once.
+          schema:
+            $ref: "#/components/schemas/MediaType"
         - name: page
           in: query
           description: The page number. Pages start at 1.
