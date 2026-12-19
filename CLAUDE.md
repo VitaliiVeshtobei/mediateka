@@ -7,6 +7,7 @@ A REST API for a personal media list. It uses Express 5, Prisma 7 with SQLite an
 - `PRD.md`: read it before you change how media items, ratings, completion, auth or sessions behave, and when a product rule is unclear. Its rules are confirmed by the user. Its out-of-scope list names features to leave out unless the user asks.
 - `ROADMAP.md`: read it when you choose the next task or plan a new feature.
 - `specs/<feature>.md`: read a feature's spec before you plan, build or change that feature.
+- `docs/openapi.yaml`: update it in the same change when an endpoint changes. `src/docs/openapi-sync.test.ts` fails when its routes and methods differ from the code.
 
 ## Reuse these, do not write new ones
 

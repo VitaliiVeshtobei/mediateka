@@ -11,7 +11,7 @@ A client learns and tries the whole API from one page, without reading `PRD.md` 
 Done when:
 
 - `GET /docs` serves a Swagger UI page in every environment, `production` included, with no login.
-- The page works offline: the server itself serves every Swagger UI file, and the page loads nothing from other sites.
+- The page works offline: the server itself serves the Swagger UI files the page uses, and the page loads nothing from other sites. Other files of the Swagger UI package, such as its demo page, return 404 `Route not found`.
 - `GET /docs/openapi.yaml` serves the description file as YAML, with the same access as `/docs`. The page loads the description from this address.
 - "Try it out" sends requests to the same server the page was opened from, on any host and port.
 - The description covers every route the API has today: `POST /auth/register`, `POST /auth/login`, `POST /auth/logout`, `GET /auth/me`, `GET /media`, `POST /media`, `GET /media/{id}`, `PATCH /media/{id}`, `DELETE /media/{id}`.
@@ -32,7 +32,7 @@ Done when:
 - "Try it out" sends real requests: they create, change and delete the user's real data.
 - Another user's item is documented as 404, never 403, as `PRD.md` states.
 - `production` always runs over HTTPS. The session cookie stays `secure` there, so over plain HTTP "Try it out" keeps no session in `production`, and that is expected.
-- When `docs/openapi.yaml` is missing or cannot be read as an OpenAPI description, the sync test fails and the server still starts. The rest of the API works; `/docs` and `/docs/openapi.yaml` return an error.
+- When `docs/openapi.yaml` is missing or cannot be read as an OpenAPI description, the sync test fails and the server still starts. The rest of the API works; `/docs` and `/docs/openapi.yaml` return 500 with `{ "message": "Internal server error" }`, and the cause goes to the log.
 
 ## Out of scope
 
