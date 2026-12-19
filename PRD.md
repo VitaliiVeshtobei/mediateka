@@ -35,8 +35,9 @@ The user confirmed every rule below on 2026-12-19.
 
 ### List
 
-- The only filter is by status. Items are always listed newest first.
-- A filter by type and a sort by rating are planned in `ROADMAP.md`. Their rules are not decided yet.
+- The only filter is by status. A filter by type is planned in `ROADMAP.md`. Its rules are not decided yet.
+- Items are listed newest first unless the client asks for a sort by rating.
+- The list can be sorted by rating, highest first or lowest first. The rules are in `specs/sort-by-rating.md`. The sort is in progress in `ROADMAP.md`.
 - Page size defaults to 20 and can be at most 100. Pages start at 1.
 - A page past the last one returns an empty list.
 
